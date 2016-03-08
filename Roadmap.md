@@ -3,7 +3,7 @@ Alpha release
 - [x] Support format module and all currying
 - [ ] Int32
 - [ ] Int64 support
-- [ ] Documentation about the Run-time encoding
+- [x] Documentation about the Run-time encoding
 - [ ] Stabilize non-object part of FFI
 - [ ] Document non-object part of FFI
 - [x] All files in run-time are ml files
