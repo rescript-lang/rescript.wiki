@@ -13,6 +13,7 @@ Alpha release
 merlin
 - [ ] Document difference from ocaml native backend
 - [ ] Document difference from Js_of_ocaml
+
 Beta release:
 - [ ] Customer formatter in debug mode
 - [ ] Improving Runtime library (no unsafe code)
