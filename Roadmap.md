@@ -1,4 +1,4 @@
-Initial release
+Alpha release
 
 - [x] Support format module and all currying
 - [ ] Int32
