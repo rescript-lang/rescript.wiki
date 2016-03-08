@@ -17,6 +17,7 @@ Beta release:
 - [ ] Bindings to Dom and React
 - [ ] Bigarray/Bignum support
 - [ ] Native JS regex suport
+
 Release:
 - [ ] Research in object part of FFI(we have a working solution, the name mangling is not ideal)
 - [ ] Google closure compiler advanced mode
