@@ -1,0 +1,22 @@
+Initial release
+
+- [x] Support format module and all currying
+- [ ] Int32
+- [ ] Int64 support
+- [ ] Documentation about the Run-time encoding
+- [ ] Stabilize non-object part of FFI
+- [ ] Document non-object part of FFI
+- [ ] Customer formatter in debug mode
+- [x] All files in run-time are ml files
+- [x] Recursive module
+- [x] Lazy vals
+
+Beta release:
+- [ ] Improving Runtime library (no unsafe code)
+- [ ] Support goog.module and es6 module (rollup format) (we current support commonjs and amdjs)
+- [ ] Bindings to Dom and React
+- [ ] Bigarray/Bignum support
+- [ ] Native JS regex suport
+Release:
+- [ ] Research in object part of FFI(we have a working solution, the name mangling is not ideal)
+- [ ] Google closure compiler advanced mode
