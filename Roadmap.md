@@ -23,3 +23,4 @@ Release:
 - [ ] Research in object part of FFI(we have a working solution, the name mangling is not ideal)
 - [ ] Google closure compiler advanced mode
 - [ ] Source map support
+- [ ] Catch up with the new release
