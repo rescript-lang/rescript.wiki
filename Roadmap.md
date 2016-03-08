@@ -9,7 +9,9 @@ Alpha release
 - [x] All files in run-time are ml files
 - [x] Recursive module
 - [x] Lazy values
-- [ ] Create a package for opam for the patched compiler, so user can use bucklescript with other ocaml tool chains like merlin
+- [ ] Create a package for opam for the patched compiler, so user can use bucklescript with other ocaml tool chains like 
+merlin
+
 Beta release:
 - [ ] Customer formatter in debug mode
 - [ ] Improving Runtime library (no unsafe code)
