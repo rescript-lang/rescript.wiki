@@ -15,6 +15,63 @@ gives it a type and customized attributes
 
 ### attributes
 
+- `js.call`
+example 
+
+```ocaml
+external imul : int -> int -> int = "Math.imul" [@@js.call]
+```
+Note that if you want to make a single ffi for both c functions and js functions, you can 
+give js foreign function different name
+
+```ocaml
+external imul : int -> int -> int = "c_imul" [@@js.call "Math.imul"]
+```
+- `js.new`
+this attribute is to help user create a js object
+example:
+
+```ocaml
+external create_date : unit -> t = "Date" [@@js.new]
+```
+- `js.send`
+this attribute is to help user send a message to js object
+
+```ocaml
+external getById : dom -> string -> id = "getElementById" [@@js.send]
+```
+The object is always the first argument and arguments follow.
+
+```ocaml
+getElementById dom "xx"
+```
+will be compiled as 
+
+```js
+dom.getElementById("xx")
+```
+- `js.get`, `js.set`
+This attribute help get and set the property of an js object.
+
+```ocaml
+type textarea
+external set_name : textarea -> string -> unit = "name" [@@js.set]
+external get_name : textarea -> string = "name" [@@js.get]
+```
+- `js.set_index` `js.get_index`
+
+This attribute help dynamic access js property
+
+```ocaml
+module Int32Array = struct
+  type t
+  external create : int -> t = "Int32Array" [@@js.new]
+  external get : t -> int -> int = "" [@@js.get_index]
+  external set : t -> int -> int -> unit = "" [@@js.set_index]
+end
+```
+- `js.obj`
+- `js.value` (was `js.global`)
  
 ## FFI to objects
 
