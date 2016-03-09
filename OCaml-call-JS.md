@@ -71,6 +71,32 @@ module Int32Array = struct
 end
 ```
 - `js.obj`
+This attribute helps create js object literal
+
+A simple example:
+```ocaml
+external make_config : hi:int -> lo:int -> unit -> t [@@js.obj]
+let v = make_config ~hi:2 ~lo:3
+```
+will be compiled as 
+
+```js
+let v = { hi:2, lo:3}
+```
+You can use optional as well
+
+```ocaml
+external make_config : hi:int -> ?lo:int -> unit -> t = "" [@@js.obj]
+let u = make_config ~hi:3 ()
+let v = make_config ~hi:3 ~lo:2 ()
+```
+
+will generate
+
+```js
+let u = {hi : 3}
+let v = {hi : 3 , lo: 2}
+```
 - `js.value` (was `js.global`)
  
 ## FFI to objects
