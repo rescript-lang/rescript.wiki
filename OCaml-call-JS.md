@@ -99,7 +99,9 @@ let v = {hi : 3 , lo: 2}
 ```
 - `js.value` (was `js.global`)
  
-## FFI to objects
+
+
+## FFI to objects *experimental*
 
 Note that OCaml has its own support for object, inheritance. 
 Its method dispatching is different from how it works in JS.
