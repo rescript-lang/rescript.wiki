@@ -10,6 +10,7 @@
 
 **BuckleScript Overview**
 
+* [[Compiler overview]]
 
 **BuckleScript FFI**
 
