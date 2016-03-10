@@ -1,7 +1,10 @@
 **BuckleScript Basics**
 
-* [[Get Started]]
+* [About OCaml](https://ocaml.org/)
 
+* [[Compiler options]]
+
+* [[Extensions to OCaml Language]]
 
 **BuckleScript Overview**
 
