@@ -15,7 +15,7 @@
 
 * [[OCaml call JS]]
 
-**Semantics difference from OCaml (bytecode/native) backend**
+**Semantics difference from other backend**
 
 **Roadmap**
 
