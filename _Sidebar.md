@@ -14,13 +14,17 @@
 
 * [[Compiler overview]]
 
-**Contributions**
+**Contributions to runtime, test and docs**
 
 * [[Write unit tests]]
 
 * [[Help move runtime functions from OCaml to Javascript]]
 
 * [[Help continuous integration]]
+
+**Contributions to compiler internal**
+
+* [[Build the compiler in dev mode]]
 
 * [[Help write optimizer]]
 
