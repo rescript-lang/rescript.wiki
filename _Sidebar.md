@@ -6,7 +6,7 @@
 
 * [[Extensions to OCaml Language]]
 
-* [[Semantics difference from other backend]]
+* [[Semantics difference from other backends]]
 
 **BuckleScript Overview**
 
