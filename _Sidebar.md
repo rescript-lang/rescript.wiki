@@ -16,6 +16,16 @@
 
 **Contributions**
 
+* [[Write unit tests]]
+
+* [[Help move runtime functions from OCaml to Javascript]]
+
+* [[Help continuous integration]]
+
+* [[Help write optimizer]]
+
+* [[Help improve JS printer]]
+
 **BuckleScript FFI**
 
 * [[Runtime representation]]
