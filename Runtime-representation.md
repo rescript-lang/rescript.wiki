@@ -1,12 +1,7 @@
-Note that the doc currently *does not* reflect the actual implementation, 
-it is subject to change but it serves as a guide and we will 
-follow the design princple described here.
 
-In the future, we will have a *debug* mode, which means, in such mode, the 
-corresponding js encoding will have more information (instrumented by `Object.defineProperty`)
+Note in the future, we will have a *debug* mode, which means, in such mode, the 
+corresponding js encoding will be instrumented with more information using `Object.defineProperty`
 
-
-# Runtime Representation
 
 Below is a description of how ocaml values are encoded in js, 
 the **internal** description means **users should not rely on its actual
