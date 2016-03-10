@@ -4,31 +4,18 @@ The high level architecture is illustrated as below:
 Source Language
   |
   | (Reuse OCaml Parser)
-  |
-  |
   v
 Surface Syntax Tree
   |
-  |
-  v (built in Syntax tree transformation)
-  |
-  |
+  | (built in Syntax tree transformation)
   v
 Surface Syntax Tree
-  |
   |
   | (Reuse OCaml Type checker)
-  |
-  |
   v
 Typedtree
   |
-  |
-  |  
-  |
   | (Reuse OCaml pattern match compiler and erase types)
-  |
-  |
   v
 Lambda IR (OCaml compiler libs) ---+
   |   ^                            |                      
