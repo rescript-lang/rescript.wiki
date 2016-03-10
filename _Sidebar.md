@@ -6,6 +6,8 @@
 
 * [[Extensions to OCaml Language]]
 
+* [[Semantics difference from other backend]]
+
 **BuckleScript Overview**
 
 
@@ -15,7 +17,7 @@
 
 * [[OCaml call JS]]
 
-**Semantics difference from other backend**
+
 
 **Roadmap**
 
