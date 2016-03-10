@@ -13,6 +13,8 @@
 
 **BuckleScript FFI**
 
+* [[Runtime representation]]
+
 * [[Js call OCaml]]
 
 * [[OCaml call JS]]
