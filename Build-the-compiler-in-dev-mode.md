@@ -1,6 +1,6 @@
 ### Build the compiler
 
-If you don't change the type definition of JS IR, i.e, [j.ml](./j.ml),
+If you don't change the type definition of JS IR, i.e, [j.ml](https://github.com/bloomberg/bucklescript/blob/master/jscomp/j.ml),
 then the only dependency is the build tool:
 [ocamlbuild](http://caml.inria.fr/pub/docs/manual-ocaml-400/manual032.html)
 
