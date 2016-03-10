@@ -1,6 +1,6 @@
 Note that the compilation model of buckescript is like ocaml native compiler, if `b.ml` depends on `a.ml`, you have to compile `a.ml` and `a.mli` first, since bucklescript will generate `a.cmj` file for inlining and other information.
 
-A simple make file is like below
+A simple makefile is like below
 
 ```make
 CAMLC=bsc                                                                                                                                                                                                                                                                                                                                                                                    
