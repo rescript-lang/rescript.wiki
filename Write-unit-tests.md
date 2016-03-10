@@ -1,8 +1,9 @@
 Currently all tests are in `jscomp/test` directory, after you add a new file, 
 
-#. Add the filename in `jscomp/test/test.mllib`
 
-#. Add a  suite test
+* Add the filename in `jscomp/test/test.mllib`
+
+* Add a  suite test
 
    The specification is in `jscomp/test/mt.ml`
 
@@ -18,7 +19,7 @@ Currently all tests are in `jscomp/test` directory, after you add a new file,
    let () = Mt.from_pair_suites __FILE__ suites
    ```
 
-#. Run the test
+* Run the test
 
    Suppose you have mocha installed, if not, try `npm install mocha`
 
@@ -26,7 +27,7 @@ Currently all tests are in `jscomp/test` directory, after you add a new file,
    mocha -R list jscomp/test/your_test_file.js
    ```
 
-#. See the coverage
+* See the coverage
 
 
    ```
