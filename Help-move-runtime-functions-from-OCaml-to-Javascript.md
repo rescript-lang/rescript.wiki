@@ -1,0 +1,1 @@
+In the `jscomp/runtime` directory, there are lots of places where `js.raw` is used, we plan to implement all these stuff in ocaml (instead of javascript), it is appreciated if you can help move some js functions to ocaml itself
