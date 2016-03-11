@@ -1,4 +1,3 @@
-# OCaml Call JS
 
 ## FFI to js functions
 
@@ -15,92 +14,146 @@ gives it a type and customized attributes
 
 ### attributes
 
-- `js.call`
-example 
+* `js.call`
 
-```ocaml
-external imul : int -> int -> int = "Math.imul" [@@js.call]
-```
-Note that if you want to make a single ffi for both c functions and js functions, you can 
-give js foreign function different name
+  example 
 
-```ocaml
-external imul : int -> int -> int = "c_imul" [@@js.call "Math.imul"]
-```
-- `js.new`
-this attribute is to help user create a js object
-example:
+  ```ocaml
+  external imul : int -> int -> int = "Math.imul" [@@js.call]
+  ```
+  Note that if you want to make a single ffi for both c functions and js functions, you can 
+  give js foreign function different name
 
-```ocaml
-external create_date : unit -> t = "Date" [@@js.new]
-```
-- `js.send`
-this attribute is to help user send a message to js object
+  ```ocaml
+  external imul : int -> int -> int = "c_imul" [@@js.call "Math.imul"]
+  ```
 
-```ocaml
-external getById : dom -> string -> id = "getElementById" [@@js.send]
-```
-The object is always the first argument and arguments follow.
+* `js.new`
 
-```ocaml
-getElementById dom "xx"
-```
-will be compiled as 
+  This attribute is to help user create a js object
+  example:
 
-```js
-dom.getElementById("xx")
-```
-- `js.get`, `js.set`
-This attribute help get and set the property of an js object.
+  ```ocaml
+  external create_date : unit -> t = "Date" [@@js.new]
+  ```
+* `js.send`
+  
+  This attribute is to help user send a message to js object
 
-```ocaml
-type textarea
-external set_name : textarea -> string -> unit = "name" [@@js.set]
-external get_name : textarea -> string = "name" [@@js.get]
-```
-- `js.set_index` `js.get_index`
+  ```ocaml
+  external getById : dom -> string -> id = "getElementById" [@@js.send]
+  ```
+  
+  The object is always the first argument and arguments follow.
 
-This attribute help dynamic access js property
+  ```ocaml
+  getElementById dom "xx"
+  ```
+  will be compiled as 
 
-```ocaml
-module Int32Array = struct
-  type t
-  external create : int -> t = "Int32Array" [@@js.new]
-  external get : t -> int -> int = "" [@@js.get_index]
-  external set : t -> int -> int -> unit = "" [@@js.set_index]
-end
-```
-- `js.obj`
-This attribute helps create js object literal
+  ```js
+  dom.getElementById("xx")
+  ```
+* `js.get`, `js.set`
+  This attribute help get and set the property of an js object.
 
-A simple example:
-```ocaml
-external make_config : hi:int -> lo:int -> unit -> t [@@js.obj]
-let v = make_config ~hi:2 ~lo:3
-```
-will be compiled as 
+  ```ocaml
+  type textarea
+  external set_name : textarea -> string -> unit = "name" [@@js.set]
+  external get_name : textarea -> string = "name" [@@js.get]
+  ```
+* `js.set_index` `js.get_index`
 
-```js
-let v = { hi:2, lo:3}
-```
-You can use optional as well
+  This attribute help dynamic access js property
 
-```ocaml
-external make_config : hi:int -> ?lo:int -> unit -> t = "" [@@js.obj]
-let u = make_config ~hi:3 ()
-let v = make_config ~hi:3 ~lo:2 ()
-```
+  ```ocaml
+  module Int32Array = struct
+    type t
+    external create : int -> t = "Int32Array" [@@js.new]
+    external get : t -> int -> int = "" [@@js.get_index]
+    external set : t -> int -> int -> unit = "" [@@js.set_index]
+  end
+  ```
 
-will generate
+* `js.obj`
 
-```js
-let u = {hi : 3}
-let v = {hi : 3 , lo: 2}
-```
-- `js.value` (was `js.global`)
- 
+  This attribute helps create js object literal
 
+  A simple example:
 
+  ```ocaml
+  external make_config : hi:int -> lo:int -> unit -> t [@@js.obj]
+  let v = make_config ~hi:2 ~lo:3
+  ```
+  will be compiled as 
+
+  ```js
+  let v = { hi:2, lo:3}
+  ```
+  You can use optional as well
+
+  ```ocaml
+  external make_config : hi:int -> ?lo:int -> unit -> t = "" [@@js.obj]
+  let u = make_config ~hi:3 ()
+  let v = make_config ~hi:3 ~lo:2 ()
+  ```
+
+  will generate
+
+  ```js
+  let u = {hi : 3}
+  let v = {hi : 3 , lo: 2}
+  ```
+
+* `js.value` 
+
+   Bind to a js value
+
+   ``` ocaml
+   external v : int = "js_values" [@@js.val]
+  ```
+
+* `js.module`
+
+   Qualify the js value by a module name
+
+   ```ocaml
+   external add : int -> int -> int = "add" [@@js.call] [@@js.module "x"]
+   let f = add 3 4
+   ```
+   will be compiled as 
+
+   ```ocaml
+   var X = require("x")
+   var f = X.add(3,4)
+   ```
+
+   ```ocaml
+   external add : int -> int -> int = "add" [@@js.call] [@@js.module "x" "U"]
+   let f = add 3 4
+   ```
+
+   will be compiled as
+
+   ```ocaml
+   var U = require("x")
+   var f = U.add(3,4)
+   ```
+
+* `js.scope`
+
+   Similar to `js.module` but does not introduce module dependency
+
+   ```ocaml
+   external dom : document = "document" [@@js.val] [@@js.scope "window"]
+   let f = dom
+   ```
+
+    will be compiled as 
+
+    ```js
+    var f = window.document
+    ```
 ## FFI to objects *experimental*
 
 Note that OCaml has its own support for object, inheritance. 
