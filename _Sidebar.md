@@ -22,8 +22,6 @@
 
 * [[Help move runtime functions from OCaml to Javascript]]
 
-* [[Write unit tests]]
-
 **Contributions to compiler internal**
 
 * [[Build the compiler in dev mode]]
