@@ -16,6 +16,7 @@
 
 * [[Js target versions]]
 
+
 **BuckleScript Overview**
 
 * [[Compiler overview]]
@@ -41,6 +42,8 @@
 * [[OCaml call JS]]
 
 * [[Experimental support of typescript]]
+
+* [[Unsupported IO primitives]]
 
 **Roadmap**
 
