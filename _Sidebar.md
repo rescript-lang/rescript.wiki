@@ -1,3 +1,5 @@
+**[[Home]]**
+
 **BuckleScript Basics**
 
 * [[FAQ]]
