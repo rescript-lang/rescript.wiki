@@ -154,6 +154,58 @@ gives it a type and customized attributes
     ```js
     var f = window.document
     ```
+
+## A simple example: binding to mocha unit test library
+
+   If we want to provide bindings to the [mochajs](https://mochajs.org/) unittest framework, 
+   below is an example
+
+   ```ocaml
+   external describe : string -> (unit -> unit) -> unit = "describe" [@@js.call]
+   external it : string -> (unit -> unit) -> unit = "it" [@@js.call "it"]
+   ```
+
+   Since, `mochajs` is a test framework, we also need some assertion
+   test, we can also describe the bindings to `assert.deepEqual` from
+   nodejs `assert` library:
+
+   ```ocaml
+   external eq : 'a -> 'a -> unit = "deepEqual" 
+    [@@js.call]
+    [@@js.module "assert"]
+   ```
+
+On top of this we can write normal ocaml functions, for example:
+
+   ```ocaml
+   let assert_equal = eq
+   let from_suites name suite  = 
+       describe name (fun _ -> 
+         List.iter (fun (name, code) -> it name code) suite)
+   ```
+
+   The compiler would generate code as below:
+
+   ```ocaml
+   var Assert = require("assert");
+   var List = require("../stdlib/list");
+
+   function assert_equal(prim, prim$1) {
+     return Assert.deepEqual(prim, prim$1);
+   }
+
+   function from_suites(name, suite) {
+      return describe(name, function () {
+              return List.iter(function (param) {
+                          return it(param[0], param[1]);
+                        }, suite);
+            });
+    }
+
+   ```
+
+
+
 ## FFI to objects *experimental*
 
 Note that OCaml has its own support for object, inheritance. 
@@ -294,6 +346,6 @@ There is no ppx extension to help for the use site.
 We rely on the attribute `js.new`, for example,
 
 ```js
-external current_date : unit -> Js_date.t = ""
-[@@js.new "Date"]
+external current_date : unit -> Js_date.t = "Date"
+[@@js.new]
 ```
