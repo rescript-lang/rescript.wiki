@@ -18,13 +18,11 @@
 
 * [[Compiler overview]]
 
-**Contributions to runtime, test and docs**
-
-* [[Write unit tests]]
+**Contributions to runtime and docs**
 
 * [[Help move runtime functions from OCaml to Javascript]]
 
-* [[Help continuous integration]]
+* [[Write unit tests]]
 
 **Contributions to compiler internal**
 
