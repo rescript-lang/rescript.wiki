@@ -12,3 +12,24 @@ bsc -js-module goog:bloomberg.buckle.test xx.ml # namespace is bloomberg.buckle.
 ```
 
 Note that you need a bundler for different module systems, `webpack` supports `commonjs`, `amdjs`, `google closure compiler` support all.
+
+## Hello world
+
+Currently, `BuckleScript` shares the same command line options as `ocamlc`
+bytecode compiler.
+
+Create a file called `hello.ml` as below
+
+```sh
+echo 'print_endline "hello world"' > hello.ml
+```
+
+```sh
+bsc -c hello.ml
+```
+
+If everything goes well, you should have `hello.js`
+
+```
+console.log('hello world')
+```
