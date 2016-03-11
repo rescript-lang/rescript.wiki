@@ -40,7 +40,7 @@
 
 * [[OCaml call JS]]
 
-
+* [[Experimental support of typescript]]
 
 **Roadmap**
 
