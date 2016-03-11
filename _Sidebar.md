@@ -1,5 +1,7 @@
 **BuckleScript Basics**
 
+* [[FAQ]]
+
 * [About OCaml](https://ocaml.org/)
 
 * [[Compiler options]]
