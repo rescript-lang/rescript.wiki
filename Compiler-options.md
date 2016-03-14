@@ -1,6 +1,6 @@
 BuckleScript inherits command line arguments from [ocamlc compiler](http://caml.inria.fr/pub/docs/manual-ocaml/comp.html). It add several flags
 
-`-js-module`
+* -js-module
 
 Specify which module system it would use, currently support `commonjs`, `amdjs` and `goog:module`
 
@@ -13,6 +13,9 @@ bsc -js-module goog:bloomberg.buckle.test xx.ml # namespace is bloomberg.buckle.
 
 Note that you need a bundler for different module systems, `webpack` supports `commonjs`, `amdjs`, `google closure compiler` support all.
 
+*  -js-gen-tds
+
+Specify generate `.d.ts` file for typescript or not
 ## Hello world
 
 Currently, `BuckleScript` shares the same command line options as `ocamlc`
