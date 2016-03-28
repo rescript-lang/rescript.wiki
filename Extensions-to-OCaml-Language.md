@@ -17,7 +17,7 @@ bucklescript baked in some extension supports, for example ocaml itself supports
    var x = "\x01\x02"
    ``` 
 
-   ```js
+   ```ocaml
    [%%js.raw{|
    // Math.imul polyfill
    if (!Math.imul){
@@ -33,7 +33,7 @@ bucklescript baked in some extension supports, for example ocaml itself supports
    ```
    will be translated into 
 
-   ```ocaml
+   ```js
    function f(prim){
      return Math.max(3.0,prim);
    }
