@@ -17,7 +17,7 @@ bucklescript baked in some extension supports, for example ocaml itself supports
    var x = "\x01\x02"
    ``` 
 
-   ```ocaml
+   ```js
    [%%js.raw{|
    // Math.imul polyfill
    if (!Math.imul){
