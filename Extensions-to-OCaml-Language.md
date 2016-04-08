@@ -1,4 +1,4 @@
-bucklescript baked in some extension supports, for example ocaml itself supports attributes like `[@@ocaml.warning "-3"]`, bucklescript added a few, the reason is that some of them does need support from compiler, and it helps simplify the build system compared with an external ppx.
+Bucklescript baked in some extension supports, for example OCaml itself supports attributes like `[@@ocaml.warning "-3"]`, bucklescript added a few, the reason is that some of them does need support from compiler, and it helps simplify the build system compared with an external ppx.
 
 1. extension `js.raw`
   
@@ -30,6 +30,8 @@ bucklescript baked in some extension supports, for example ocaml itself supports
 
    ```ocaml
    let f = [%js.raw ("Math.max"  : float -> float -> float) ] 3.0 
+   let f : float -> float -> float = [%js.raw "Math.max" ] 3.0 (* also work *)
+   let f = ([%js.raw "Math.max"] : float -> float -> float ) 3.0
    ```
    will be translated into 
 
