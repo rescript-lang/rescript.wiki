@@ -26,11 +26,11 @@ Bucklescript baked in some extension supports, for example OCaml itself supports
    |}]
    ```
    In the expression level, i.e, `[%js.raw ...]` user can add a type annotation, the compiler would use such type annotation
-   to deduce its arities. for example:
+   to deduce its arities. for example, the next three versions:
 
    ```ocaml
    let f = [%js.raw ("Math.max"  : float -> float -> float) ] 3.0 
-   let f : float -> float -> float = [%js.raw "Math.max" ] 3.0 (* also work *)
+   let f : float -> float -> float = [%js.raw "Math.max" ] 3.0
    let f = ([%js.raw "Math.max"] : float -> float -> float ) 3.0
    ```
    will be translated into 
