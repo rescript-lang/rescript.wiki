@@ -48,3 +48,7 @@
 **Roadmap**
 
 * [[Roadmap]]
+
+** Comparions **
+
+* [[Difference from js_of_ocaml]]
