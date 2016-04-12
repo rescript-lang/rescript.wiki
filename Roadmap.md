@@ -1,18 +1,18 @@
 Alpha release
 
 - [x] Support format module and all currying
-- [ ] Int32
-- [ ] Int64 support
+- [x] Int32
+- [x] Int64 support
 - [x] Documentation about the Run-time encoding
-- [ ] Stabilize non-object part of FFI
-- [ ] Document non-object part of FFI
+- [x] Stabilize non-object part of FFI
+- [x] Document non-object part of FFI
 - [x] All files in run-time are ml files
 - [x] Recursive module
 - [x] Lazy values
 - [ ] Create a package for opam for the patched compiler, so user can use bucklescript with other ocaml tool chains like 
 merlin
-- [ ] Document difference from ocaml native backend
-- [ ] Document difference from Js_of_ocaml
+- [x] Document difference from ocaml native backend
+- [x] Document difference from Js_of_ocaml
 
 Beta release:
 - [ ] Customer formatter in debug mode
