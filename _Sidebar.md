@@ -36,7 +36,7 @@
 **BuckleScript FFI**
 
 * [[Runtime representation]]
-
+* [[Curry and Uncurry functions]]
 * [[Js call OCaml]]
 
 * [[OCaml call JS]]
