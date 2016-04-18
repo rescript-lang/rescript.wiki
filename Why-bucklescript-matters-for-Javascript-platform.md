@@ -4,7 +4,8 @@ Disclaimer: This post is opinionated, please take it with a grain of salt.
 Bucklescript is designed for large scale programming in Javascript
 platform.
 
-If you are interested in projects like [Elm](http://elm-lang.org/),
+If you are interested in compilation time that existing Javascript transpilers
+cost or if you are interested in projects like [Elm](http://elm-lang.org/),
 [Purescript](http://www.purescript.org/) or
 [typescript](https://www.typescriptlang.org/), you will probably be
 interested in bucklescript.
@@ -36,15 +37,19 @@ output **readable**.
    straightforward imperative programming or object oriented
    programming when you really need it.
 
-2. Bucklescript reuses OCaml eco-system
+2. Bucklescript reuses OCaml existing ecosystem
 
    OCaml compilers are famous for blazing fast compile time, and as a
    programmer, I think compile time really matters if not one of the
    important issues for a compiled language.
 
-    [[compile-time.png]]
+    [[images/compile-time.png]]
     
-    
+   Above is a picture about how OCaml compiles fast compared with other languages (S for Scala, K for Koltin)
+   
+   Bucklescript reuses most of the OCaml compiler (parsing/type checking and pattern match compilation), its type checker [was well engineered](http://okmij.org/ftp/ML/generalization.html) to make it fast.
+
+   Before OcamlScript, there was an existing [OCaml to JS compiler](Difference-from-js_of_ocaml), bucklescript stands on the shoulders of gaints, for example, on Day one, bucklescript has an assmebly backend for best performance, develop environment and Js backend for its reach. While none of them (Elm, Purescript, typescript) has support both of them. 
 
 3. Bucklescript is an optimizing compiler
 
