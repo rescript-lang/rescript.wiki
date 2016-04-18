@@ -1,3 +1,6 @@
+
+Disclaimer: This post is opinionated, please take it with a grain of salt.
+
 Bucklescript is designed for large scale programming in Javascript platform. 
 
 If you are interested in projects like  [Elm](http://elm-lang.org/), [Purescript](http://www.purescript.org/) or [typescript](https://www.typescriptlang.org/), you will probably be interested in bucklescript.
