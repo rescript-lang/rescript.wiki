@@ -42,7 +42,8 @@ output **readable**.
    programmer, I think compile time really matters if not one of the
    important issues for a compiled language.
 
-  
+    ![]([[https://github.com/bloomberg/bucklescript.wiki/blob/master/compile-time.png|alt=octocat]])
+
 3. Bucklescript is an optimizing compiler
 
 
