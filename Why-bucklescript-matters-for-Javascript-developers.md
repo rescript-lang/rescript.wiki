@@ -26,6 +26,7 @@ row polymorphism, which means Ocaml's type system is a natural fit for Javascrip
 
    OCaml compilers are famous for blazing fast compile time, and as a programmer, I think compile time really matters.
 
+  
 3. Bucklescript is an optimizing compiler
 
 
