@@ -89,11 +89,6 @@ and linker's job.
 
 
 ```OCaml
-module IntMap = Map.Make(struct
-  type t = int
-  let compare (x : int) y = x - y
-end)
-
 let test () =
   let m = ref IntMap.empty in
   let count = 1000000 in
@@ -106,6 +101,108 @@ let test () =
 
 let () = test()
 ```
+
+
+Its output code is as below
+
+```js
+function test() {
+  var m = /* Empty */0;
+  for(var i = 0; i<= 1000000; ++i){
+    m = add(i, i, m);
+  }
+  for(var i$1 = 0; i$1<= 1000000; ++i$1){
+    find(i$1, m);
+  }
+  return /* () */0;
+}
+
+test(/* () */0);
+
+```
+
+We rewrite it using Facebook's
+[immutable](http://facebook.github.io/immutable-js/) library
+
+```js
+'use strict';
+var Immutable = require('immutable');
+var Map = Immutable.Map;
+var m = new Map();
+var test = function() {
+  var count = 1000000;
+  for(var i = 0; i < count; ++i) {
+    m = m.set(i, i);
+   }
+  for(var j = 0; j < count; ++j) {
+    m.get(j);
+    }
+}
+
+test();
+```
+
+
+Runtime performance:
+
+- BuckleScript Immutable Map: 1186ms
+- Facebook Immutable Map: 3415ms
+
+Code Size:
+
+- BuckleScript (Prod mode): 899 Bytes
+- Facebook Immutable: 55.3K Bytes
+
+## Why it is faster than handwritten tweaked JS code?
+
+It's hard to explain JS performances in general, however, we will 
+explain some optimizations we did. For example, in OCaml, `Map`
+is like C++ templates, it will be instantiated by a comparison
+function, like below:
+
+```ocaml
+module IntMap = Map.Make(struct
+  type t = int
+  let compare (x : int) y = compare x y
+  end
+)
+```
+
+In buckle such instantialization happens in compile time instead of
+runtime.
+
+Data representations are also optimized
+
+```OCaml
+(** Map.t *)
+type 'a t =
+  | Empty
+  | Node of 'a t * key * 'a * 'a t * int
+```
+
+Since there are only two branches in the
+[algebraic data type](https://en.wikipedia.org/wiki/Algebraic_data_type),
+`Empty` will be simply encoded as `0 /* Empty */` (with comments for readable
+output) and `Node(l, x, data, r, height) ` will be encoded as
+`/*Node*/ [l,x,data,r,height]`
+
+Other optimizations like tail call conversion, inline and constant
+propogation are also introduced.
+
+## Why it generates such smaller code?
+
+We do two levels of dead code elimination, in the module level,
+bucklescript will try to find dead code and remove unused values, on
+the link level, bucklescript can make use of Google Closure Compiler
+to do the global analysis.
+
+Even bucklescript runtime is written in OCaml itself, this means such
+runtime can also benefit from dead code elimination.
+
+There are other factors count, mostly code organized in functional
+style are much easier to do the tree shaking while harder to remove
+for OO style, OCaml's standard library and runtime are organized in an
+independent style, which also helps dead code removal.
 
 
 
