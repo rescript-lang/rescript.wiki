@@ -14,9 +14,9 @@ bucklescript is not a new language, it reuses the existing OCaml
 programming language while still deliver debuggable/performant
 Javascript code.
 
-In a short, buckescript compiles *much faster* than existing
-transpilers, generate *more efficient code* while keep its Javascript
-output *readable*.
+In a short, buckescript compiles **much faster** than existing
+transpilers, generate **more efficient code** while keep its Javascript
+output **readable**.
 
 
 # How can it be possible?
