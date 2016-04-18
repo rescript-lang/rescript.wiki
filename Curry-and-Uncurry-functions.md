@@ -3,3 +3,10 @@ Note JS functions are all [uncurried](https://en.wikipedia.org/wiki/Currying), w
 
 However, since bucklescript can not see the definition of external JS source code, we introduce a special function type `Fn.t` for correct FFI between OCaml and JS functions.
 
+basically, `'a0 -> 'a1 -> .. 'aN` (curried version) is equivalent to `('a0 * 'a1 * .. 'aN) Fn.t` (uncurried version in JS)
+
+```ocaml
+(** in module Fn *)
+val mkN : 'a0 -> 'a1 -> .. 'aN = ('a0 * 'a1 * .. 'aN) Fn.t
+val runN : ('a0 * 'a1 * .. 'aN) Fn.t -> 'a0 -> 'a1 -> .. -> 'aN
+```
