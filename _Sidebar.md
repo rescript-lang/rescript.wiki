@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **BuckleScript Basics**
-
+* [[Why it matters for Javascript developers]]
 * [[FAQ]]
 
 * [About OCaml](https://ocaml.org/)
