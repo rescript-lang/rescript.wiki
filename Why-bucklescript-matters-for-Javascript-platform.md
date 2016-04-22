@@ -1,4 +1,3 @@
-
 Disclaimer: This post is opinionated, please take it with a grain of
 salt and make your own judgement call.
 
@@ -9,7 +8,7 @@ platform.
 
 Its goal is not just running OCaml programs under Javascript
 platform, it tries to bring all Javascript developer tools to OCaml
-ecosystem, while brings  type safety and exprssivity of OCaml
+ecosystem, while brings  type safety and expressiveness of OCaml
 languages to the mass of Javascript developers.
 
 If you are interested in compilation time that existing Javascript
@@ -19,72 +18,79 @@ transpilers(babel, buble or traceur) cost or projects like
 or , you will probably be interested in bucklescript.
 
 
-Bucklescript is not a new language, it reuses the existing OCaml
-programming language while still deliver debuggable/performant 
+Bucklescript is not a new language, it reuses the existing [OCaml
+programming language](https://ocaml.org/) while still deliver debuggable/performant 
 Javascript code.
 
 In a short, buckescript compiles **much faster** than existing
 transpilers, generate **more efficient code** while keep its Javascript
 output **readable**.
 
-When in production mode, bucklescript will do agressive dead code
-elimination in module level and reuse Google Closure Compiler for link
-level, unlike most transpiled languages, it generates **much less
+When in production mode, bucklescript will do aggressive dead code
+elimination in module level, it is more than tree shaking, it will 
+analyze the program to do purity analysis, on the linker level, it currently 
+reuse [Google Closure Compiler](https://developers.google.com/closure/compiler/).
+
+Unlike most transpiled languages, it generates **much less
 code** than handwritten Javascript, you don't need to split your
-libraries into small pieces like what lodash did, that's the compiler
-and linker's job.
+libraries into small pieces like what [lodash](https://github.com/lodash/lodash) did, 
+that's the compiler and linker's job.
 
 
 # Too good to be true, or how can it be possible?
 
-1. OCaml is very close to  Javascript. 
+1. OCaml is REALLY CLOSE to  Javascript after type erase. 
 
-   Take purescript for example, it's mostly Haskell with strict
-   semantics, while OCaml itself is a strict functional language by
-   default, OCaml is not just a functional language, its name --
-   Objective Caml-- means OCaml supports Object oriented programming
-   in first class, more importantly, OCaml's OO style is **structual
-   typing** and it also has built in support for **row polymorphism**,
-   which means OCaml's type system is a natural fit for Javascript
-   programs.
+   Take [purescript](http://www.purescript.org/) which is designed to 
+   generate readable Javascript for example, 
+   it's mostly [Haskell](https://www.haskell.org/) with strict evaluation semantics.
+   While in OCaml we don't need invent a new language since it is already strict by default.
+
+   Moreover, the lengthy name -- Objective Caml,  
+   means OCaml provides built in support for Object Oriented programming
+   OCaml's  [structual typing](https://en.wikipedia.org/wiki/Structural_type_system) and
+   row polymorphism captures the flexibility of 
+   Javascript programs very well -- structural typing is a formal way of duck typing.
    
-   OCaml does not have an opinionated type system, it encourages
+   OCaml does not have an opinionated way of effects, it encourages
    functional programming in general, however, it supports
-   straightforward imperative programming or object oriented
-   programming when you really need it. As a practial programmer, I
-   find this really helps, we do functional programming in general,
-   however, there are some cases that imperative style makes sense.
+   straightforward imperative programming or Object Oriented
+   programming when you really need it. As a practical daily programmer, I
+   find this is a big deal, we do functional programming in general,
+   however, there are some cases that imperative style makes perfect sense.
 
-2. Bucklescript reuses OCaml existing ecosystem
+2. Bucklescript on top of OCaml ecosystem
 
    OCaml compilers are famous for blazing fast compile time, and as a
-   programmer, I think compile time really matters if not one of the
+   programmer, I think compile time really matters if it is not the most
    important issues for a compiled language.
 
     [[images/compile-time.png]]
     
    Above is a picture about how OCaml compiles fast compared with
-   other languages (S for Scala, K for Koltin)
+   other languages (S for Scala, K for Koltin, TS for TypeScript)
    
    Bucklescript reuses most of the OCaml compiler (parsing/type
    checking and pattern match compilation), its type checker
    [was well engineered](http://okmij.org/ftp/ML/generalization.html)
-   to run fast.
+   and written in an imperative style to make it fast.
 
-   Before OcamlScript, there was an existing
+   Before BuckleScript, there is an existing
    [OCaml to JS compiler](Difference-from-js_of_ocaml), bucklescript
-   stands on the shoulders of gaints, for example, from day one,
-   bucklescript has an assmebly backend for best performance, develop
+   stands on the shoulders of such excellent tools, for example, from day one,
+   bucklescript has an assembly backend for best performance used in  develop
    environment and
-   [Js backend](http://bloomberg.github.io/bucklescript/js-demo/) for
-   its reach. While none of them (Elm, Purescript, typescript) has
-   support both ASM backend and JS backend.
+   [Js backend](http://bloomberg.github.io/bucklescript/js-demo/) to
+   deliver to more people without installation. 
+
+   While none of them (Elm, Purescript, or typescript) has
+   support of both ASM backend and JS backend.
 
 3. Bucklescript is an optimizing compiler and will do more in the future.
 
-   Since OCaml has a sound type sytem, and functional languages are
+   Since OCaml has a sound type system, and functional languages are
    generally easier to optimize, unlike typescript, we did lots of
-   optimizations for efficient Js output.
+   optimizations for efficient Javascript output.
 
 
 # A naive example to walk through
@@ -170,7 +176,7 @@ module IntMap = Map.Make(struct
 )
 ```
 
-In buckle such instantialization happens in compile time instead of
+In buckle such instantiation happens in compile time instead of
 runtime.
 
 Data representations are also optimized
@@ -189,7 +195,7 @@ output) and `Node(l, x, data, r, height) ` will be encoded as
 `/*Node*/ [l,x,data,r,height]`
 
 Other optimizations like tail call conversion, inline and constant
-propogation are also introduced.
+propagation are also introduced.
 
 ## Why it generates such smaller code?
 
