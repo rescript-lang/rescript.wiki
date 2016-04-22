@@ -17,13 +17,21 @@ It is impossible to debug js_of_ocaml output without sourcemap, even with source
 
 ## Separate and faster compilation, potential hot module reloading support
 
-Bucklescript compiles one ocaml module into one Javascript module, it does less work than js_of_ocaml. js_of_ocaml first compile and link to low level byte code and then compile it back to Javascript, which means some unnecessary redundant work.
+Bucklescript compiles one ocaml module into one Javascript module, it does much less work than js_of_ocaml. 
+
+js_of_ocaml first compile and link to low level byte code and then compile it back to Javascript, which means some unnecessary redundant work and there is a bottleneck, when user change one file, he has to compile the whole program 
+into a monolithic bytecode and re-run js_of_ocaml to get js output. js_of_ocaml itself runs pretty fast, however, 
+such compilation model means it is pretty hard to get a fast feed back loop. 
 
 ## Runtime representations && FFI
 
 Bucklescript tries to stay close to javascript, for example, Buckelescript's array is Javascript's array, while js_of_ocaml introduces one field difference. Bucklescript uses simple attributes to support FFI while js_of_ocaml introduces a fairly sophisticated syntax extension and type tricks.
 
 Since bucklescript's excellent support of FFI, its runtime libraries are written in OCaml as well which means more maintainable and better optimizations opportunity.
+
+## Easy to share OCaml code with JS developers
+
+Since bucklescript generated js code respect OCaml's `.mli` file, it would be straightforward to share OCaml generated code with other JS programmers.
 
 ## Performance
 
