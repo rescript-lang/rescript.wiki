@@ -1,8 +1,6 @@
 Disclaimer: This post is opinionated, please take it with a grain of
 salt and make your own judgement call.
 
-**Work in progress -- not finished yet**
-
 Bucklescript is designed for large scale programming under Javascript
 platform.
 
