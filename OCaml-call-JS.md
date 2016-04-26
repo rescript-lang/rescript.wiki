@@ -140,20 +140,6 @@ gives it a type and customized attributes
    var f = U.add(3,4)
    ```
 
-* `bs.scope`
-
-   Similar to `bs.module` but does not introduce module dependency
-
-   ```ocaml
-   external dom : document = "document" [@@bs.val] [@@bs.scope "window"]
-   let f = dom
-   ```
-
-    will be compiled as 
-
-    ```js
-    var f = window.document
-    ```
 
 ## A simple example: binding to mocha unit test library
 
