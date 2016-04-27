@@ -15,7 +15,8 @@ You would then need a bundler for different the different module systems: `webpa
 
 *  -js-gen-tds
 
-Specify generate `.d.ts` file for typescript or not
+Trigger the generation of TypeScript `.d.ts` files.
+
 ## Hello world
 
 Currently, `BuckleScript` shares the same command line options as `ocamlc`
