@@ -16,11 +16,11 @@
 
 # Why JavaScript Platform
 
-JavaScript is not just the *only* language in the browser, but also
-the *only* cross platform language in town, it is truly
+JavaScript is not **only** the browser language, it's also
+the **only** cross platform language in town. It is truly
 everywhere: users don't need to install binaries to access software, a link will work.
 
-Another important factor is that the Javascript VM is already quite fast and keeps on getting faster. 
+Another important factor is that the Javascript VM is quite fast and keeps getting faster. 
 JavaScript platform is therefore more and more capable of supporting large applications.
 
 # Why BuckleScript
