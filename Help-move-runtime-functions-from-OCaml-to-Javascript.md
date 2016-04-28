@@ -1,6 +1,10 @@
-In the `jscomp/runtime` directory, there are lots of places where `js.raw` is used, we plan to implement all these stuff in ocaml (instead of javascript), it is appreciated if you can help move some js functions to ocaml itself.
+BuckleScript runtime implementation is currently a mix of OCaml and JavaScript. (jscomp/runtime directory). The JavaScript code is defined in the `.ml` file using the `bs.raw` syntax extension. 
+
+The goal is to implement the runtime **purely in OCaml** and you can help contribute. 
 
 Currently all tests are in `jscomp/test` directory, after you add a new file, 
+
+
 
 
 * Add the filename in `jscomp/test/test.mllib`
