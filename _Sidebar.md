@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **BuckleScript Basics**
-* [[Why bucklescript matters for Javascript platform]]
+* [[Why BuckleScript matters for JavaScript platform]]
 * [[FAQ]]
 
 * [About OCaml](https://ocaml.org/)
