@@ -2,10 +2,9 @@ BuckleScript runtime implementation is currently a mix of OCaml and JavaScript. 
 
 The goal is to implement the runtime **purely in OCaml** and you can help contribute. 
 
-Currently all tests are in `jscomp/test` directory, after you add a new file, 
+Each new PR should include appropriate testing. 
 
-
-
+Currently all tests are in `jscomp/test` directory and you should either add a new test file or modify an existing test which covers the part of the compiler you modified.
 
 * Add the filename in `jscomp/test/test.mllib`
 
@@ -34,7 +33,6 @@ Currently all tests are in `jscomp/test` directory, after you add a new file,
    ```
 
 * See the coverage
-
 
    ```
    npm run cover
