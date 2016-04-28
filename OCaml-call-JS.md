@@ -4,7 +4,7 @@
 This part is similar to [traditional FFI](http://caml.inria.fr/pub/docs/manual-ocaml-4.02/intfc.html), 
 syntax is described as below:
 
-```ocaml
+```OCaml
 external value-name :  typexpr =  external-declaration  attributes
 external-declaration :=	 string-literal  
 ```
@@ -16,13 +16,13 @@ gives it a type and customized attributes
 
 * `bs.call`
 
-  example 
+  Example 
 
   ```ocaml
   external imul : int -> int -> int = "Math.imul" [@@bs.call]
   ```
-  Note that if you want to make a single ffi for both c functions and js functions, you can 
-  give js foreign function different name
+>Note that if you want to make a single FFI for both c functions and JavaScript functions, you can 
+ give JavaScript foreign function different name
 
   ```ocaml
   external imul : int -> int -> int = "c_imul" [@@bs.call "Math.imul"]
@@ -30,43 +30,58 @@ gives it a type and customized attributes
 
 * `bs.new`
 
-  This attribute is to help user create a js object
+  This attribute is to help user create a JavaScript object
   example:
 
   ```ocaml
   external create_date : unit -> t = "Date" [@@bs.new]
   ```
+
+* `bs.val` 
+
+   Bind to a JavaScript value
+
+   ```OCaml
+   type dom 
+      (* Abstract type for the DOM *)
+   
+   external dom : dome = "document" [@@bs.val]
+  ```
+
 * `bs.send`
   
   This attribute is to help user send a message to js object
 
-  ```ocaml
-  external getById : dom -> string -> id = "getElementById" [@@bs.send]
+  ```OCaml
+  type id 
+    (** Abstract type for id object *)
+  external get_by_id : dom -> string -> id = "getElementById" [@@bs.send]
   ```
   
   The object is always the first argument and arguments follow.
 
-  ```ocaml
+  ```OCaml
   getElementById dom "xx"
   ```
   will be compiled as 
-
   ```js
   dom.getElementById("xx")
   ```
-* `bs.get`, `bs.set`
-  This attribute help get and set the property of an js object.
 
-  ```ocaml
+* `bs.get`, `bs.set`
+  This attribute help get and set the property of a JavaScript object.
+
+  ```OCaml
   type textarea
   external set_name : textarea -> string -> unit = "name" [@@bs.set]
   external get_name : textarea -> string = "name" [@@bs.get]
   ```
+
 * `bs.set_index` `bs.get_index`
 
-  This attribute help dynamic access js property
+  This attribute help dynamic access to JavaScript property
 
-  ```ocaml
+  ```OCaml
   module Int32Array = struct
     type t
     external create : int -> t = "Int32Array" [@@bs.new]
@@ -77,11 +92,11 @@ gives it a type and customized attributes
 
 * `bs.obj`
 
-  This attribute helps create js object literal
+  This attribute helps create JavaScript object literal
 
   A simple example:
 
-  ```ocaml
+  ```OCaml
   external make_config : hi:int -> lo:int -> unit -> t [@@bs.obj]
   let v = make_config ~hi:2 ~lo:3
   ```
@@ -97,45 +112,33 @@ gives it a type and customized attributes
   let u = make_config ~hi:3 ()
   let v = make_config ~hi:3 ~lo:2 ()
   ```
-
-  will generate
-
+  Will generate
   ```js
   let u = {hi : 3}
   let v = {hi : 3 , lo: 2}
   ```
 
-* `bs.value` 
-
-   Bind to a js value
-
-   ``` ocaml
-   external v : int = "js_values" [@@bs.val]
-  ```
-
 * `bs.module`
 
-   Qualify the js value by a module name
+   Qualify the JavaScript value by a module name
 
-   ```ocaml
+   ```OCaml
    external add : int -> int -> int = "add" [@@bs.call] [@@bs.module "x"]
    let f = add 3 4
    ```
    will be compiled as 
 
-   ```ocaml
+   ```js
    var X = require("x")
    var f = X.add(3,4)
    ```
 
-   ```ocaml
+   ```OCaml
    external add : int -> int -> int = "add" [@@bs.call] [@@bs.module "x" "U"]
    let f = add 3 4
    ```
-
-   will be compiled as
-
-   ```ocaml
+   Will be compiled as
+   ```OCaml
    var U = require("x")
    var f = U.add(3,4)
    ```
@@ -144,23 +147,23 @@ gives it a type and customized attributes
 
    Similar to `bs.module` but does not introduce module dependency
 
-   ```ocaml
+   ```OCaml
    external dom : document = "document" [@@bs.val] [@@bs.scope "window"]
    let f = dom
    ```
 
-    will be compiled as 
+   Will be compiled as 
 
-    ```js
-    var f = window.document
-    ```
+   ```js
+   var f = window.document
+   ```
 
 ## A simple example: binding to mocha unit test library
 
-   If we want to provide bindings to the [mochajs](https://mochabs.org/) unittest framework, 
+   If we want to provide bindings to the [mochajs](https://mochajs.org/) unit test framework, 
    below is an example
 
-   ```ocaml
+   ```OCaml
    external describe : string -> (unit -> unit) -> unit = "describe" [@@bs.call]
    external it : string -> (unit -> unit) -> unit = "it" [@@bs.call "it"]
    ```
@@ -170,14 +173,12 @@ gives it a type and customized attributes
    nodejs `assert` library:
 
    ```ocaml
-   external eq : 'a -> 'a -> unit = "deepEqual" 
-    [@@bs.call]
-    [@@bs.module "assert"]
+   external eq : 'a -> 'a -> unit = "deepEqual"  [@@bs.call] [@@bs.module "assert"]
    ```
 
-On top of this we can write normal ocaml functions, for example:
+On top of this we can write normal OCaml functions, for example:
 
-   ```ocaml
+   ```OCaml
    let assert_equal = eq
    let from_suites name suite  = 
        describe name (fun _ -> 
