@@ -21,11 +21,10 @@
 
 * [[Compiler overview]]
 
-**Contributions to runtime and docs**
+
+**Contributions**
 
 * [[Help move runtime functions from OCaml to Javascript]]
-
-**Contributions to compiler internal**
 
 * [[Build the compiler in dev mode]]
 
