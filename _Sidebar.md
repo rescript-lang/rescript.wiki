@@ -3,26 +3,18 @@
 **BuckleScript Basics**
 * [[Why BuckleScript matters for JavaScript platform]]
 * [[FAQ]]
-
 * [About OCaml](https://ocaml.org/)
-
 * [[Compiler options]]
-
 * [[How to adapt your build system]]
-
 * [[Extensions to OCaml Language]]
-
 * [[Semantics difference from other backends]]
-
 * [[JavaScript target versions]]
 
 
 **BuckleScript Overview**
-
 * [[Compiler overview]]
 
 **BuckleScript FFI**
-
 * [[Runtime representation]]
 * [[Curry and Uncurry functions]]
 * [[Js call OCaml]]
@@ -31,14 +23,11 @@
 * [[Unsupported IO primitives]]
 
 **Contributions**
-
 * [[Dev mode How to]]
 * [[Help move runtime functions from OCaml to Javascript]]
 
 **Roadmap**
-
 * [[Roadmap]]
 
 **Comparisons**
-
 * [[Difference from js_of_ocaml]]
