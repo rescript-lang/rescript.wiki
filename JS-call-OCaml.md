@@ -1,7 +1,6 @@
 # JS Call OCaml
 
-Since ocamlscript guarantees all ocaml functions are exported as it
-is, there is not too much work needed.
+Since BuckleScript guarantees that all OCaml functions are exported as is, no extra work is required to expose OCaml function to JavaScript.
 
 Some things need be taken care of:
 

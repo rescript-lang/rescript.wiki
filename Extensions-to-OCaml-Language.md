@@ -1,14 +1,16 @@
-Bucklescript baked in some extension supports, for example OCaml itself supports attributes like `[@@ocaml.warning "-3"]`, bucklescript added a few, the reason is that some of them does need support from compiler, and it helps simplify the build system compared with an external ppx.
+BuckleScript leverages the OCaml support for extension with dedicated builtin extensions. Those BuckleScript extensions facilitates the integration of native JavaScript code as well as improve the generated code. 
 
-1. extension `js.raw`
+> Note that all those extension will be correctly ignored by the native OCaml compiler.
+
+1. extension `bs.raw`
   
-   It can be either `[%js.raw{|  this_is_arbitrary_js_expression |}]` or `[%%js.raw{| this is arbitrary_js_statement |}`
+   It can be either `[%bs.raw{|  this_is_arbitrary_js_expression |}]` or `[%%bs.raw{| this is arbitrary_js_statement |}`
    
    Use cases:
-   for example if you want to use js raw string, you can write code like this
+   for example if you want to use a JavaScript string, you can write code like this
    
-   ```ocaml
-   let x  : string = [%js.raw{|"\x01\x02"|}]
+   ```OCaml
+   let x  : string = [%bs.raw{|"\x01\x02"|}]
    ```
 
    which will be compiled into 
@@ -17,21 +19,20 @@ Bucklescript baked in some extension supports, for example OCaml itself supports
    var x = "\x01\x02"
    ``` 
 
-   ```ocaml
-   [%%js.raw{|
+   ```OCaml
+   [%%bs.raw{|
    // Math.imul polyfill
    if (!Math.imul){
        Math.imul = function (..) {..}
     }
    |}]
    ```
-   In the expression level, i.e, `[%js.raw ...]` user can add a type annotation, the compiler would use such type annotation
-   to deduce its arities. for example, the next three versions:
+   In the expression level, i.e, `[%js.raw ...]` user can add a type annotation, the compiler would use such type annotation to deduce its arities. for example, the next three versions:
 
    ```ocaml
-   let f = [%js.raw ("Math.max"  : float -> float -> float) ] 3.0 
-   let f : float -> float -> float = [%js.raw "Math.max" ] 3.0
-   let f = ([%js.raw "Math.max"] : float -> float -> float ) 3.0
+   let f = [%bs.raw ("Math.max"  : float -> float -> float) ] 3.0 
+   let f : float -> float -> float = [%bs.raw "Math.max" ] 3.0
+   let f = ([%bs.raw "Math.max"] : float -> float -> float ) 3.0
    ```
    will be translated into 
 
@@ -41,19 +42,19 @@ Bucklescript baked in some extension supports, for example OCaml itself supports
    }
    ```
    Caveat:
-   1. So far we don't do any sanity check in the quoted text (syntax check is our long-term goal)
+   1. So far we don't do any sanity check in the quoted text (syntax check is a long-term goal)
    2. You should not refer symbols in OCaml code, it is not guaranteed that the order is correct.
-      You should avoid introduce new symbols in those raw code, if needed, `$$your_func_name` prefix is needed
+      You should avoid introducing new symbols in the raw code, if needed, use the `$$` prefix (ie `$$your_func_name`) 
 
-2. extension `js.debug`
+2. extension `bs.debugger`
 
-   It can be `[%js.debug]`
+   It can be `[%bs.debugger]`
 
    use case
 
    ```ocaml
    let f x y = 
-      [%js.debug];
+      [%bs.debugger];
       x + y
    ```
 
@@ -61,8 +62,7 @@ Bucklescript baked in some extension supports, for example OCaml itself supports
 
    ```js
    function f (x,y) {
-     debugger; // js developer tools will set an breakpoint and stop here
+     debugger; // JavaScript developer tools will set an breakpoint and stop here
      x + y;
    }
    ```
-    

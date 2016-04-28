@@ -1,12 +1,12 @@
-Note JS functions are all [uncurried](https://en.wikipedia.org/wiki/Currying), while OCaml functions are curried by default
-(semantics point of view), in JS runtime, there is non-trivial cost of curry every function, so bucklescript will try its best to uncurry its function in both definition and call site, this will improve its performance and also generate more readable code.
+JavaScript functions are all [uncurried](https://en.wikipedia.org/wiki/Currying), while OCaml functions are curried by default. 
 
-However, since bucklescript can not see the definition of external JS source code, we introduce a special function type `Fn.t` for correct FFI between OCaml and JS functions.
+A naive approach would be to Curry every OCaml functions but this has a non trivial cost and makes the generated code harder to read. Therefore BuckleScript will try its best to uncurry its function in both definition and call site.
 
-basically, `'a0 -> 'a1 -> .. 'aN` (curried version) is equivalent to `('a0 * 'a1 * .. 'aN) Fn.t` (uncurried version in JS)
+It is also possible to help BuckleScript perform the uncurrying by using using the runtime provided `Fn` module: 
 
-```ocaml
-(** in module Fn *)
-val mkN : 'a0 -> 'a1 -> .. 'aN = ('a0 * 'a1 * .. 'aN) Fn.t
-val runN : ('a0 * 'a1 * .. 'aN) Fn.t -> 'a0 -> 'a1 -> .. -> 'aN
+```OCaml 
+let iter_f = Fn.mk1 my_function in 
+List.iter iter_f l 
 ```
+
+
