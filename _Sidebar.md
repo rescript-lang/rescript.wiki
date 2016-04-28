@@ -24,7 +24,7 @@
 
 **Contributions**
 
-* [[Build the compiler in dev mode]]
+* [[Dev mode How to]]
 
 * [[Help move runtime functions from OCaml to Javascript]]
 
