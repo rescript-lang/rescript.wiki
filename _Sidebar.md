@@ -21,28 +21,19 @@
 
 * [[Compiler overview]]
 
-
-**Contributions**
-
-* [[Dev mode How to]]
-
-* [[Help move runtime functions from OCaml to Javascript]]
-
-* [[Help write optimizer]]
-
-* [[Help improve JS printer]]
-
 **BuckleScript FFI**
 
 * [[Runtime representation]]
 * [[Curry and Uncurry functions]]
 * [[Js call OCaml]]
-
 * [[OCaml call JS]]
-
 * [[Experimental support of typescript]]
-
 * [[Unsupported IO primitives]]
+
+**Contributions**
+
+* [[Dev mode How to]]
+* [[Help move runtime functions from OCaml to Javascript]]
 
 **Roadmap**
 
