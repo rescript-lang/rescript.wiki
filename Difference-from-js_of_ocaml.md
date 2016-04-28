@@ -28,9 +28,15 @@ Bucklescript tries to stay close to javascript, for example, Buckelescript's arr
 
 Because of BuckleScript own FFI, the runtime libraries are mostly written in OCaml which improves maintenance and optimization opportunities.
 
-## Easy to share OCaml code with JS developers
+## Easy to share OCaml code with JS developers and better integration with NPM
 
 Since BuckleScript generated JavaScript code respect OCaml's `.mli` file, it would be straightforward to share OCaml generated code with other JS programmers.
+
+Bucklescript compiler is aware of NPM module paths and it encourages people to create libraries instead of Js_of_ocaml's executable mode, it is seamlessly integrated into NPM ecosystem.
+
+Note that though bucklescript currently does not support whole-program-compilation mode, user can still use
+Closure compiler to do this, the needed meta-data is stored, whole-program-compilation support is on our 
+roadmap.
 
 ## Performance
 
