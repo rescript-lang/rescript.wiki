@@ -1,8 +1,17 @@
-bucklescript targets to ES5,
+BuckleScript targets to **ES5**
 
 Below is a list of polyfills from ES6 needed:
 
 1. `Math.imul` for int 32 multiplication
+This polyfill is actually implemented in the generated code. No action is required by the user.
 
-2. `Int8Array`, `Uint8Array`, `Int16Array`, `Uinit16Array`, `Int32Array`, `Uint32Array`, `Float32Array`, `Float64Array` for library bigarray support. (the support of bigarray has to be done in the compiler level, since its instructions are hard coded in the compiler itself)
+2. TypedArray
+For the following functions requires the TypedArray polyfill:
+* Int64.float_of_bits
+* Int64.bits_of_float 
+* Int32.float_of_bits
+* Int32.bits_of_float 
 
+The TypedArray polyfill is not provided by BuckleScript and it's the responsibility of the user to bundle the polyfill implementation of its choice with the BuckleScript generated code.
+
+For the current BuckleScript version, if the user does not bundle the TypedArray polyfill and the JavaScript engine does not support it, the code will fail at runtime. 
