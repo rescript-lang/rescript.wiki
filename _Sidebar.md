@@ -14,7 +14,7 @@
 
 * [[Semantics difference from other backends]]
 
-* [[Js target versions]]
+* [[JavaScript target versions]]
 
 
 **BuckleScript Overview**
