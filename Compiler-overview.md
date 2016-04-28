@@ -58,4 +58,8 @@ BuckleScript requires patches to the OCaml compiler. One of the main reason is t
 
 **Soundness**
 
-BuckleScript is sound. Both the patches to the OCaml compilers and the JavaScript backend respect this. We do not have feature which only work for a subset of the language or only in certain pattern. 
+BuckleScript preserves the soundness of the OCaml language. Assuming the FFI is correctly implemented, the type safety is preserved. 
+
+**Minimal new symbol creation** 
+
+In order to make the JavaScript generated code as close as possible to the original OCaml core we thrive to introduce as little new symbols as possible. 
