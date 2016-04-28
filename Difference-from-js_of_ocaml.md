@@ -1,13 +1,12 @@
 [js_of_ocaml](https://github.com/ocsigen/js_of_ocaml) is a compiler which compiles OCaml's bytecode into Javascript, it has been developed for several years and ready for production while Bucklescript is still a very young project (but moving very fast!).
 
-The following [issue](https://github.com/ocsigen/js_of_ocaml/issues/338) on the js_of_ocaml github explain one of the original motivation for the BuckleScript project.
+The following [issue](https://github.com/ocsigen/js_of_ocaml/issues/338) on the `js_of_ocaml` github explains one of the original motivation for the BuckleScript project.
 
 The major advantage of `js_of_ocaml` is that it is non intrusive; you can reuse your existing project setup (build system) and simply convert the bytecode output to JavaScript output as a postprocess step. With BuckleScript, users have to adapt their build system for existing OCaml code base.
 
 If you have some OCaml code and happen to want it runnable inside the browser, then `js_of_ocaml` is most likely the option you want, however, if you you target JavaScript (browser/Node.Js) as the primary backend for your application and care about the integration with the JavaScript environment then we believe BuckleScript can offer a better experience. 
 
 We think both projects can help and learn from each other.
-
 
 ## Debuggable output
 
@@ -21,7 +20,7 @@ We found it hard to debug `js_of_ocaml` output without sourcemap and even with s
 
 Bucklescript compiles one OCaml module into one Javascript module, it does much less work than `js_of_ocaml`. 
 
-js_of_ocaml first compile and link to low level byte code and then compile it back to Javascript, which means some unnecessary redundant work and there is a bottleneck, when user change one file, he has to compile the whole program into a monolithic bytecode and re-run js_of_ocaml to get js output. js_of_ocaml itself runs pretty fast, however, such compilation model means it is pretty hard to get a fast feed back loop. 
+`js_of_ocaml` first compiles and link to low level byte code and then compiles it back to Javascript, which means some unnecessary redundant work. When the user change one file, he has to compile the whole program into a monolithic bytecode first and re-run `js_of_ocaml` to get JavaScript output. `js_of_ocaml` itself runs pretty fast, however, such compilation model means it is pretty hard to get a fast feed back loop. 
 
 ## Runtime representations && FFI
 
