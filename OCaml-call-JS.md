@@ -349,3 +349,16 @@ We rely on the attribute `bs.new`, for example,
 external current_date : unit -> Js_date.t = "Date"
 [@@bs.new]
 ```
+
+
+TODO: Talk about `Fn`
+
+However, since BuckleScript can not see the definition of external JS source code, we introduce a special function type `Fn.t` for correct FFI between OCaml and JS functions.
+
+Basically, `'a0 -> 'a1 -> .. 'aN` (curried version) is equivalent to `('a0 * 'a1 * .. 'aN) Fn.t` (uncurried version in JS).
+
+```ocaml
+(** in module Fn *)
+val mkN : 'a0 -> 'a1 -> .. 'aN = ('a0 * 'a1 * .. 'aN) Fn.t
+val runN : ('a0 * 'a1 * .. 'aN) Fn.t -> 'a0 -> 'a1 -> .. -> 'aN
+```
