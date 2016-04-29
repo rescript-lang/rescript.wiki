@@ -43,7 +43,7 @@ While a strong type-system helps in countering these problems, at the same time 
 
 2. **Un-readable JS Code:**
    In compiling to JavaScript, many systems generate code, that while syntactically and semantically correct is
-   not human-readable and very difficult to debug. Our Bucklescript implementation and the multi-pass compilation
+   not human-readable and very difficult to debug. Our BuckleScript implementation and the multi-pass compilation
    strategy of OCaml, allows us to avoid [name-mangling](https://en.wikipedia.org/wiki/Name_mangling), and produce JavaScript code that is human-readable and easier to debug and maintain.
 
 3. **Loss of code-structure:**
