@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **Get Started**
-* [[Install]]
+* [[Installation]]
 * [[Create a simple example with NPM]]
 
 **BuckleScript Basics**
@@ -11,7 +11,7 @@
 * [[Compiler options]]
 * [[How to adapt your build system]]
 * [[Extensions to OCaml Language]]
-* [[Semantics differences from other backends]]
+* [[Semantic differences from other backends]]
 * [[JavaScript target versions]]
 
 
