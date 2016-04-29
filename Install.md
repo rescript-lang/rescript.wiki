@@ -64,4 +64,4 @@ MODULE_FLAGS='-js-module goog:buckle' make world
 npm install --save bs-platform
 ```
 
-See [[how to create a simple example with NPM]]
+See [[Create a simple example with NPM]]
