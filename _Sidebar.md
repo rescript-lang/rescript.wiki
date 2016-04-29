@@ -1,8 +1,6 @@
 **[[Home]]**
 
-**Install**
-* [[Install OCaml Compiler]]
-* [[Install BuckleScript Compiler]]
+**[[Install]]**
 
 **BuckleScript Basics**
 * [[Why BuckleScript matters for JavaScript platform]]
