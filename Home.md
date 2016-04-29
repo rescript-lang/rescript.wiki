@@ -11,7 +11,7 @@
 
 * [[Extensions to OCaml Language]]
 
-* [[Semantics differences from other backends]]
+* [[Semantic differences from other backends]]
 
 
 # Why JavaScript?
