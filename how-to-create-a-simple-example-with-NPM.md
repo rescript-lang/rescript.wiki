@@ -2,6 +2,7 @@
 Create a temporary directory called `npm_test`
 
 ```sh
+cd npm_test
 echo "{}" > package.json
 npm install --save bs-platform
 echo 'let _ = Js.log "hello bucklescript!"' > hello.ml
