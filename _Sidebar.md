@@ -5,7 +5,7 @@
 * [[Create a simple example with NPM]]
 
 **BuckleScript Basics**
-* [[Why BuckleScript matters for JavaScript platform]]
+
 * [[FAQ]]
 * [About OCaml](https://ocaml.org/)
 * [[Compiler options]]
