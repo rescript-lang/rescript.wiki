@@ -1,6 +1,6 @@
 ## Introduction
 
-To use BuckleScript, you need both a specific version of the OCaml compiler (tweaked to make BuckleScript possible), and the BuckleScript software itself. The instructions below show how to install both of these using standard package managers as well as how to build from source for Unix/Linux systems. Build directions will be updated soon for Windows machines.
+To use BuckleScript, you need both, a specific version of the OCaml compiler (tweaked to make BuckleScript possible), and the BuckleScript software itself. The instructions below show how to install both of these using standard package managers as well as how to build from source for Unix/Linux systems. Build directions will be updated soon for Windows machines.
 
 ## Installing the BuckleScript OCaml compiler
 
