@@ -27,26 +27,26 @@ The JavaScript platform is therefore increasingly capable of supporting large ap
 
 BuckleScript is mainly designed to solve the problems of large scale JavaScript programming:
 
-1. Lack of type-safety: OCaml offers an industrial-strength state-of-the-art type system and provides type inference (i.e. No verbose type annotation required), which proves [invaluable](http://programmers.stackexchange.com/questions/215482/what-are-the-safety-benefits-of-a-type-system) in managing large projects.
+1. **Lack of type-safety:** OCaml offers an industrial-strength state-of-the-art type system and provides type inference (i.e. No verbose type annotation required), which proves [invaluable](http://programmers.stackexchange.com/questions/215482/what-are-the-safety-benefits-of-a-type-system) in managing large projects.
 
-2. Dead code: A large amount of web-development relies on inclusion of code dependencies by copying or referencing CDNs (the very thing that makes JavaScript highly accessible), but this also introduces a lot of [dead code](https://en.wikipedia.org/wiki/Dead_code). This impacts performance adversely when the JavaScript VM has to interpret code that will never be invoked. OCaml provides powerful dead-code elimination at all levels (function, module, global). The benefit is accessible, not only to code written in pure OCaml and transpiled to JavaScript, but also to OCaml bindings to popular JavaScript modules, speeding up large web-projects that rely only on a small subset of features from relatively large libraries.
+2. **Dead code:** A large amount of web-development relies on inclusion of code dependencies by copying or referencing CDNs (the very thing that makes JavaScript highly accessible), but this also introduces a lot of [dead code](https://en.wikipedia.org/wiki/Dead_code). This impacts performance adversely when the JavaScript VM has to interpret code that will never be invoked. OCaml provides powerful dead-code elimination at all levels (function, module, global). The benefit is accessible, not only to code written in pure OCaml and transpiled to JavaScript, but also to OCaml bindings to popular JavaScript modules, speeding up large web-projects that rely only on a small subset of features from relatively large libraries.
 
-3. Lack of offline optimizations: JavaScript is a dynamic language, it takes a performance-hit for the VM to optimize code at runtime. While some JS engines circumvent the problem to some extent by [caching](http://v8project.blogspot.com/2015/07/code-caching.html), this is not available to all environments, and lack of a strong type system also limits the level of optimizations possible. OCaml provides many optimizations during offline compilation, allowing the runtime code to be as fast as possible.
+3. **Lack of offline optimizations:** JavaScript is a dynamic language, it takes a performance-hit for the VM to optimize code at runtime. While some JS engines circumvent the problem to some extent by [caching](http://v8project.blogspot.com/2015/07/code-caching.html), this is not available to all environments, and lack of a strong type system also limits the level of optimizations possible. OCaml provides many optimizations during offline compilation, allowing the runtime code to be as fast as possible.
 
 While a strong type-system helps in countering these problems, at the same time we hope to avoid some of the problems faced in using other offline [transpilation](https://github.com/jashkenas/coffeescript/wiki/list-of-languages-that-compile-to-js) systems:
 
-1. **Slow compilation: **
+1. **Slow compilation:**
    OCaml bytecode compilation is known to be fast (one or two orders of magnitude faster
    than other similar langauges: [Scala](http://www.scala-lang.org/)
    or [Haskell](https://www.haskell.org/)), BuckleScript shares the same
    property. See the speeds at work in the [playground](http://bloomberg.github.io/bucklescript/js-demo/).
 
-2. **Un-readable JS Code: **
+2. **Un-readable JS Code:**
    In compiling to JavaScript, many systems generate code, that while syntactically and semantically correct is
    not human-readable and very difficult to debug. Our Bucklescript implementation and the multi-pass compilation
    strategy of OCaml, allows us to avoid [name-mangling](https://en.wikipedia.org/wiki/Name_mangling), and produce JavaScript code that is human-readable and easier to debug and maintain.
 
-3. **Loss of code-structure: **
+3. **Loss of code-structure:**
    Many systems generate JavaScript code that is essentially a [big ball of mud](https://en.wikipedia.org/wiki/Big_ball_of_mud). We try to keep the original structure of the code by mapping mapping one OCaml module to one JS module.
 
 # Resources for Learning OCaml
