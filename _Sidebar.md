@@ -11,7 +11,7 @@
 * [[Compiler options]]
 * [[How to adapt your build system]]
 * [[Extensions to OCaml Language]]
-* [[Semantic differences from other backends]]
+* [[Semantics differences from other backends]]
 * [[JavaScript target versions]]
 
 
