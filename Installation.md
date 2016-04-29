@@ -48,7 +48,7 @@ Download the source from the [repository](https://github.com/bloomberg/bucklescr
 cd ./jscomp
 make world
 ```
-
+*******
 At the end, you should have a binary called `bsc` under `jscomp/bin` directory,
 which you can add to your `$PATH`. You could also set an environment variable
 pointing to the stdlib, e.g. `BSC_LIB=/path/to/jscomp/stdlib` for ease of use.
@@ -61,6 +61,5 @@ MODULE_FLAGS='-js-module amdjs' make world
 MODULE_FLAGS='-js-module commonjs' make world
 MODULE_FLAGS='-js-module goog:buckle' make world
 ```
-
 
 Also see [[Create a simple example with npm]]
