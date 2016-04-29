@@ -4,7 +4,7 @@ To use BuckleScript, you need both, a specific version of the OCaml compiler (tw
 
 ## Installing the BuckleScript OCaml compiler
 
-### 1. Using the [opam](https://opam.ocaml.org/) package manager
+### 1. Using opam
 You can use the vanilla [opam](https://opam.ocaml.org) package manager, available [here](https://opam.ocaml.org/doc/Install.html), to access the OCaml compiler version necessary to use BuckleScript.
 Once you have `opam` installed, ask `opam` to switch to using our version of the compiler:
 
@@ -32,15 +32,13 @@ directory. To start using it temporarily, check if `ocamlc.opt` and `ocamlopt.op
 
 The following directions assume you already have the correct version of `ocamlopt.opt` in your `$PATH`, having followed the process described in the previous section.
 
-### 1. Installing using npm package manager
+### 1. Using npm
 
-The standard npm tool can be used to install BuckleScript. If you don't already have npm installed, follow the directions listed [here](https://docs.npmjs.com/getting-started/installing-node). Once npm is installed, run the following command:
+The standard npm package management tool can be used to install BuckleScript. If you don't already have npm installed, follow the directions listed [here](https://docs.npmjs.com/getting-started/installing-node). Once npm is installed, run the following command:
 
 ```sh
 npm install --save bs-platform
 ```
-
-Also see [[Create a simple example with npm]]
   
 ### 2. Building from source
 
@@ -51,10 +49,9 @@ cd ./jscomp
 make world
 ```
 
-At the end, you have a binary called `bsc` under `jscomp/bin` directory,
-put it in your `$PATH`. You could also set an environment variable
-pointing to the stdlib, e.g. `BSC_LIB=/path/to/jscomp/stdlib`
-
+At the end, you should have a binary called `bsc` under `jscomp/bin` directory,
+which you can add to your `$PATH`. You could also set an environment variable
+pointing to the stdlib, e.g. `BSC_LIB=/path/to/jscomp/stdlib` for ease of use.
 
 Note that by default, `bsc` will generate `commonjs` modules, you can
 override such behavior by picking up your own module system:
@@ -64,3 +61,6 @@ MODULE_FLAGS='-js-module amdjs' make world
 MODULE_FLAGS='-js-module commonjs' make world
 MODULE_FLAGS='-js-module goog:buckle' make world
 ```
+
+
+Also see [[Create a simple example with npm]]
