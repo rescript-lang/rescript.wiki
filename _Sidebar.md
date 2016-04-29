@@ -1,6 +1,8 @@
 **[[Home]]**
 
-**[[Install]]**
+**Get Started**
+* [[Install]]
+* [[Create a simple example with NPM]]
 
 **BuckleScript Basics**
 * [[Why BuckleScript matters for JavaScript platform]]
