@@ -1,5 +1,5 @@
 
-Assume you have the required OCaml compiler installed, see [[Install]].
+Assume you have the required OCaml compiler installed, see [[Installation]].
 
 Create a temporary directory called `npm_test`
 
