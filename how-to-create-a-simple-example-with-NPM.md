@@ -1,0 +1,11 @@
+
+Create a temporary directory called `npm_test`
+
+```sh
+echo "{}" > package.json
+npm install --save bs-platform
+echo 'let _ = Js.log "hello bucklescript!"' > hello.ml
+./node_modules/.bin/bsc
+./node_modules/.bin/bsc -I ./node_modules/bs-platform/ -c hello.ml
+node hello.js
+```
