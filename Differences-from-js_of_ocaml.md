@@ -12,15 +12,15 @@ We think there's a need for both tools to exist simultaneously. If you have some
 
 Bucklescript generates debuggable output owing to its focus on backend JavaScript. Moreover, the generated code is pretty close to the JavaScript one might write by hand, especially if you use mostly the language features which are shared between JavaScript and OCaml. Generated code readability is one of the major goals of BuckleScript. 
 
-`js_of_ocaml` however, produces code with mangled names, which is typically not a concern, except when the code is used as a primary backend and must be extensively debugged and maintained. In these situations, `js_of_ocaml` proves difficult to debug. The code produced lacks [source-mapping](https://en.wikipedia.org/wiki/Minification_(programming)#Source_mapping) and even if it had existed, the big drawback is that the original symbol names are lost.
+`js_of_ocaml` however, produces code with mangled names, which is typically not a concern, except when the code is used as a primary backend and must be extensively debugged and maintained. In these situations, `js_of_ocaml` proves difficult to debug, because the original names in the code are lost.
 
 Somewhere down the road, we also plan to introduce a "debug mode", which will better instrument OCaml values (combined with chrome formatter tools), so that the user can debug the generated JavaScript easily.
 
 ## Separate Compilation
 
-Bucklescript compiles one OCaml module into one Javascript module separately from others, owing to which it ends up doing less work than `js_of_ocaml`. `js_of_ocaml` first compiles and link to low level byte code and then compiles the output to Javascript. This means some unnecessary work is done - the bytecode is never used.
+BuckleScript compiles one OCaml module into one Javascript module separately from others, because of which it ends up doing less work than `js_of_ocaml`. `js_of_ocaml` first compiles and links to low-level bytecode and then compiles the output to Javascript. This means some unnecessary work is done - the bytecode is never used.
 
- Moreover, when a user changes one file, he has to compile the whole program into a monolithic bytecode first and re-run `js_of_ocaml` to get JavaScript output. And while `js_of_ocaml` itself runs pretty fast, however, such compilation model means it is pretty hard to get a fast feedback loop. Again, this is only of concern when your target is JavaScript code, and not just a browser.
+Moreover, when a user changes one file, she has to compile the whole program into monolithic bytecode first, and then re-run `js_of_ocaml` to get JavaScript output. And while `js_of_ocaml` itself runs pretty fast, such a compilation model means it is pretty hard to get a fast feedback loop. Again, this is only of concern when your target is JavaScript code, and not just browser runnable code.
 
 With BuckleScript, both the compilation and the developer feedback loop are fast, moreover the separate compilation strategy also opens the door for supporting [hot module replacement](http://webpack.github.io/docs/hot-module-replacement.html) in future.
 
@@ -28,7 +28,7 @@ With BuckleScript, both the compilation and the developer feedback loop are fast
 
 For the run-time representation of values, BuckleScript tries to stay close to JavaScript. For example, BuckeleScript's array is the same as JavaScript's array. In contrast, `js_of_ocaml` introduces a difference of one field - this means that in writing Foreign Function Interfaces (FFI), users of `js_of_ocaml` must introduce a new type for an `array`, which can be slightly more cumbersome, than using built-in types, e.g. `val : int array` .
 
-Also, BuckleScript favors using only [attributes](http://caml.inria.fr/pub/docs/manual-ocaml/extn.html#sec245) to support writing an FFI, and as a result it lacks some expressiveness. On the other hand, `js_of_ocaml` introduces a very sophisticated and expressive syntax extension, which works great most of the time, but can sometimes generate confusing compiler errors, and be difficult to integrate with existing IDEs and build systems. But most importantly, because of BuckleScript's own FFI, the runtime libraries are mostly written in OCaml, which improves maintenance and optimization opportunities for us.
+Also, BuckleScript favors using only [attributes](http://caml.inria.fr/pub/docs/manual-ocaml/extn.html#sec245) to support writing an FFI, and as a result it lacks some expressiveness. On the other hand, `js_of_ocaml` introduces a very sophisticated and expressive syntax extension, which works great most of the time, but can sometimes generate confusing compiler errors, and be difficult to integrate with existing IDEs and build systems. But most importantly, because of BuckleScript's simpler FFI, the runtime libraries are mostly written in OCaml, which improves maintenance and optimization opportunities for us.
 
 ## Integration with Existing Ecosystems
 
