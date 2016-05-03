@@ -8,7 +8,7 @@ With BuckleScript, however, users have to adapt their build system for existing 
 
 We think there's a need for both tools to exist simultaneously. If you have some OCaml code, and your primary motivation is that it should run inside a browser, then `js_of_ocaml` is a very good choice. However, if you target JavaScript (browser/Node.Js) as the primary backend for your application and care about the integration with the JavaScript environment then we believe BuckleScript can offer a better experience. We also think both projects can help and learn from each other.
 
-## Debuggable output
+## Debuggable Output
 
 Bucklescript generates debuggable output owing to its focus on backend JavaScript. Moreover, the generated code is pretty close to the JavaScript one might write by hand, especially if you use mostly the language features which are shared between JavaScript and OCaml. Generated code readability is one of the major goals of BuckleScript. 
 
@@ -16,7 +16,7 @@ Bucklescript generates debuggable output owing to its focus on backend JavaScrip
 
 Somewhere down the road, we also plan to introduce a "debug mode", which will better instrument OCaml values (combined with chrome formatter tools), so that the user can debug the generated JavaScript easily.
 
-## Separate compilation
+## Separate Compilation
 
 Bucklescript compiles one OCaml module into one Javascript module separately from others, owing to which it ends up doing less work than `js_of_ocaml`. `js_of_ocaml` first compiles and link to low level byte code and then compiles the output to Javascript. This means some unnecessary work is done - the bytecode is never used.
 
@@ -24,7 +24,7 @@ Bucklescript compiles one OCaml module into one Javascript module separately fro
 
 With BuckleScript, both the compilation and the developer feedback loop are fast, moreover the separate compilation strategy also opens the door for supporting [hot module replacement](http://webpack.github.io/docs/hot-module-replacement.html) in future.
 
-## Runtime representations && FFI
+## Runtime Representations && FFI
 
 For the run-time representation of values, BuckleScript tries to stay close to JavaScript. For example, BuckeleScript's array is the same as JavaScript's array. In contrast, `js_of_ocaml` introduces a difference of one field - this means that in writing Foreign Function Interfaces (FFI), users of `js_of_ocaml` must introduce a new type for an `array`, which can be slightly more cumbersome, than using built-in types, e.g. `val : int array` .
 
