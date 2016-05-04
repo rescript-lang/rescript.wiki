@@ -28,8 +28,7 @@ Regarding the FFI, BuckleScript favors using only [attributes](http://caml.inria
 
 **Runtime library**
 
-Our runtime library support is mostly implemented in OCaml while `js_of_ocaml` implement them in Javascript, which 
-requires the runtime representation in JS to be synced up with compiler changes. It is easier to do this in BuckleScript since BuckleScript respects `mli` interface, there is no extra work when consuming OCaml library as Javascript library.
+BuckleScript runtime library is mostly implemented in OCaml while `js_of_ocaml` runtime is purely in JavaScript. The difference is actually significant since we believe it reflects how easy it is to write JavaScript code in OCaml using the BuckleScript model (FFI and Runtime representation).
 
 ## Separate Compilation
 
