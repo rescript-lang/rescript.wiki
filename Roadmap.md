@@ -9,7 +9,7 @@ Alpha release
 - [x] All files in run-time are ml files
 - [x] Recursive module
 - [x] Lazy values
-- [ ] Create a package for opam for the patched compiler, so user can use bucklescript with other ocaml tool chains like 
+- [x] Create a package for opam for the patched compiler, so user can use bucklescript with other ocaml tool chains like 
 merlin
 - [x] Document difference from ocaml native backend
 - [x] Document difference from Js_of_ocaml
@@ -22,13 +22,12 @@ Beta release:
 - [ ] Customer formatter in debug mode
 - [ ] Improving Runtime library (no unsafe code)
 - [ ] Support es6 module (rollup format) (we current support commonjs and amdjs)
+
+Release:
 - [ ] Bindings to Dom and React
 - [ ] Bigarray/Bignum support
 - [ ] Native JS regex suport
 - [ ] Improve curry performance
-
-Release:
-
 - [ ] Google closure compiler advanced mode
 - [ ] Source map support
 - [ ] Catch up with the new release of ocaml compiler
