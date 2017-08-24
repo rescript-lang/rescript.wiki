@@ -8,9 +8,10 @@ Note currently our philosphy is to make release build as easy as possible, while
 
 - Having [https://opam.ocaml.org/](opam) installed
 
-    opam switch 4.02.3+buckle-master # use our OCaml compiler
-    opam install camlp4 cppo  
-
+```shell
+opam switch 4.02.3+buckle-master # use our OCaml compiler
+opam install camlp4 cppo  
+```
    Both `camlp4` and `cppo` are used to generate OCaml code for pre-processing. 
    Switch to our compiler makes your life easier (avoid confusion with diferent compiler versions)
 
