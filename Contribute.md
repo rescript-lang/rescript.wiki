@@ -8,7 +8,7 @@ Note currently our philosphy is to make release build as easy as possible, while
 
 - Having [https://opam.ocaml.org/](opam) installed
 
-```shell
+```sh
 opam update
 opam switch 4.02.3+buckle-master # use our OCaml compiler
 opam install camlp4 cppo
@@ -91,7 +91,7 @@ not need match the exact the same version of compiler.
 make bin/bsb.exe && make bin/bsb_helper.ml && make -C bin bsb_helper.exe
 ```
 
-This also builds the build system help called `bsb_helper`.
+This also builds the build system helper called `bsb_helper`.
 
 Generate packed ML files for PR: `make force-snapshotml`
 
@@ -109,9 +109,15 @@ make libs
 You can build those separately with: `cd ./stdlib; make all` and `cd ./runtime; make all`.
 
 ### building tests
-```
+```sh
 make -C test all
 ```
+
+### generating the .depend file
+```sh
+make depend
+```
+This is the file used by the makefile to know in what order to build the files. It's recommend to run this before submitting a PR, as well as running `make force-snapshotml`.
 
 ### Bspack
 
