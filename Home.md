@@ -1,4 +1,3 @@
 
 
-Documentation is available: https://bloomberg.github.io/bucklescript/
-
+Documentation is available: https://bucklescript.github.io/docs/en/installation.html
