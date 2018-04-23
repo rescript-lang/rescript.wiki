@@ -52,7 +52,7 @@ libraries into small pieces like as done in [lodash](https://github.com/lodash/l
    stands on the shoulders of such excellent tools. For example, from the very beginning, much like Js_of_ocaml,
    BuckleScript has an assembly backend, which we use for the best performance in our development
    environment and our
-   [playground](http://bloomberg.github.io/bucklescript/js-demo/) to
+   [playground](https://bucklescript.github.io/bucklescript-playground/) to
    deliver the software to more people without installation - compared with Elm, Purescript, or typescript, none of which support both an ASM backend and a JS backend.
 
 3. Bucklescript is an optimizing compiler and will do much more in the future.
