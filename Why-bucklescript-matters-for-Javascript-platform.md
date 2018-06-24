@@ -40,7 +40,7 @@ libraries into small pieces like as done in [lodash](https://github.com/lodash/l
     [[images/compile-time.png]]
     
    The above picture compares OCaml compilation-times with
-   other languages: S for Scala, K for Koltin, TS for TypeScript.
+   other languages: S for Scala, K for Kotlin, TS for TypeScript.
    
    Bucklescript reuses most of the OCaml compiler (parsing/type
    checking and pattern match compilation), its type checker
