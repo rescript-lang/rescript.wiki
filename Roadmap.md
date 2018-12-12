@@ -29,5 +29,5 @@ Release:
 - [ ] Native JS regex suport
 - [ ] Improve curry performance
 - [ ] Google closure compiler advanced mode
-- [ ] Source map support
+- [ ] [Sourcemap support](https://github.com/BuckleScript/bucklescript/issues/1699)
 - [ ] Catch up with the new release of ocaml compiler
