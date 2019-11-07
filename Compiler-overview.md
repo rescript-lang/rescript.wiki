@@ -39,7 +39,7 @@ JS IR (J.ml)  ---------------------+
   |  Smart printer includes scope analysis 
   |
   V
-Javascript Code 
+JavaScript Code 
 ```
 
 ## Design Principles
