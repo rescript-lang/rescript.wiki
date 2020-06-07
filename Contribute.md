@@ -2,7 +2,7 @@
 
 Thanks for interest in contributions.
 
-Note currently our philosphy is to make [https://bucklescript.github.io/bucklescript/Manual.html#_installation](release build) as easy as possible, while dev build is fairly complex at this time.
+Note currently our philosphy is to make [release build](https://bucklescript.github.io/bucklescript/Manual.html#_installation) as easy as possible, while dev build is fairly complex at this time.
 
 ## Set up dev dependencies
 
