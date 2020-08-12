@@ -1,12 +1,7 @@
-
-
-Documentation is available: https://bucklescript.github.io/docs/en/installation.html
-
-
 Roadmap
 
 Open source is not very easy, we are a very small team that we have to focus and prioritise things, 
-there is an interesting paragraph by Ninja (which is actually used by this project) about open source http://neugierig.org/software/blog/2020/05/ninja.html
+there is an interesting article by the Ninja build (used by our project) regarding open source: http://neugierig.org/software/blog/2020/05/ninja.html
 
 (Jan - June)/2020
 
