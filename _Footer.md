@@ -1,1 +1,1 @@
-[Try BuckleScript in the browser](https://bucklescript.github.io/bucklescript-playground/index.html)
+[Try ReScript in the browser](https://rescript-lang.org/try)
