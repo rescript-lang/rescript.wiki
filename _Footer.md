@@ -1,1 +1,0 @@
-[Try ReScript in the browser](https://rescript-lang.org/try)
